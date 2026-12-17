@@ -189,6 +189,48 @@ const updateRolesLanguage = (language) => {
 document.querySelectorAll(".language-button").forEach((button) => button.addEventListener("click", () => updateRolesLanguage(button.dataset.lang)));
 updateRolesLanguage(localStorage.getItem("portfolio-language") || "pt");
 
+const sectionRoutes = {
+  sobre: "sobre",
+  experiencia: "experiencia",
+  competencias: "competencias",
+  contato: "contato"
+};
+
+const portfolioBase = (() => {
+  if (location.hostname.endsWith("github.io")) {
+    const repoSegment = location.pathname.split("/").filter(Boolean)[0];
+    return repoSegment ? `/${repoSegment}` : "";
+  }
+  return "";
+})();
+
+const navigateToSection = (sectionName, updateUrl = true) => {
+  const sectionId = sectionRoutes[sectionName];
+  const section = sectionId ? document.getElementById(sectionId) : null;
+  if (!section) return;
+  if (updateUrl && location.protocol !== "file:") {
+    const nextPath = `${portfolioBase}/${sectionName}`.replace(/\/+/g, "/");
+    history.pushState({ section: sectionName }, "", nextPath);
+  }
+  section.scrollIntoView({ behavior: "smooth" });
+};
+
+document.querySelectorAll('a[href="sobre"], a[href="experiencia"], a[href="competencias"], a[href="contato"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    navigateToSection(link.getAttribute("href"));
+  });
+});
+
+const routeSection = location.pathname.split("/").filter(Boolean).pop();
+if (Object.prototype.hasOwnProperty.call(sectionRoutes, routeSection)) {
+  requestAnimationFrame(() => navigateToSection(routeSection, false));
+}
+window.addEventListener("popstate", () => {
+  const previousSection = location.pathname.split("/").filter(Boolean).pop();
+  if (Object.prototype.hasOwnProperty.call(sectionRoutes, previousSection)) navigateToSection(previousSection, false);
+});
+
 const timeline = document.querySelector(".timeline");
 if (timeline && !timeline.querySelector("[data-company='Digytec']")) {
   timeline.insertAdjacentHTML("afterbegin", `<article class="timeline-item current" data-company="Digytec"><div class="timeline-date">set/2026 – atual até Dez/2026</div><div class="timeline-body"><div class="company-line"><img src="assets/images/Digytec-logo.png" alt="Digytec"><div><h3>Digytec</h3><p>Analista de Infraestrutura N2</p></div></div><p>Atuação no suporte e administração de servidores, Proxmox, Mikrotik, Unifi, Sophos e Microsoft 365, com responsabilidade sobre redes, infraestrutura e continuidade dos serviços.</p><div class="tag-row"><span>Servidores</span><span>Proxmox</span><span>Mikrotik</span><span>Unifi</span><span>Sophos</span><span>Microsoft 365</span><span>Redes</span></div></div></article>`);
