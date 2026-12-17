@@ -233,7 +233,7 @@ window.addEventListener("popstate", () => {
 
 const timeline = document.querySelector(".timeline");
 if (timeline && !timeline.querySelector("[data-company='Digytec']")) {
-  timeline.insertAdjacentHTML("afterbegin", `<article class="timeline-item current" data-company="Digytec"><div class="timeline-date">set/2026 – atual até Dez/2026</div><div class="timeline-body"><div class="company-line"><img src="assets/images/Digytec-logo.png" alt="Digytec"><div><h3>Digytec</h3><p>Analista de Infraestrutura N2</p></div></div><p>Atuação no suporte e administração de servidores, Proxmox, Mikrotik, Unifi, Sophos e Microsoft 365, com responsabilidade sobre redes, infraestrutura e continuidade dos serviços.</p><div class="tag-row"><span>Servidores</span><span>Proxmox</span><span>Mikrotik</span><span>Unifi</span><span>Sophos</span><span>Microsoft 365</span><span>Redes</span></div></div></article>`);
+  timeline.insertAdjacentHTML("afterbegin", `<article class="timeline-item" data-company="Digytec"><div class="timeline-date">set/2026 – Dez/2026</div><div class="timeline-body"><div class="company-line"><img src="assets/images/Digytec-logo.png" alt="Digytec"><div><h3>Digytec</h3><p>Analista de Infraestrutura N2</p></div></div><p>Atuação no suporte e administração de servidores, Proxmox, Mikrotik, Unifi, Sophos e Microsoft 365, com responsabilidade sobre redes, infraestrutura e continuidade dos serviços.</p><div class="tag-row"><span>Servidores</span><span>Proxmox</span><span>Mikrotik</span><span>Unifi</span><span>Sophos</span><span>Microsoft 365</span><span>Redes</span></div></div></article>`);
 }
 
 const digytecTranslations = {
@@ -254,7 +254,7 @@ document.querySelectorAll(".language-button").forEach((button) => button.addEven
 updateDigytecLanguage(localStorage.getItem("portfolio-language") || "pt");
 
 const experienceDates = {
-  Digytec: "set/2026 – atual até Dez/2026",
+  Digytec: "set/2026 – Dez/2026",
   Aliare: "fev/2023 – set/2026",
   "Security First": "set/2022 – fev/2023",
   O2B: "abr/2020 – out/2022",
