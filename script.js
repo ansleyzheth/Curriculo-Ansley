@@ -189,46 +189,12 @@ const updateRolesLanguage = (language) => {
 document.querySelectorAll(".language-button").forEach((button) => button.addEventListener("click", () => updateRolesLanguage(button.dataset.lang)));
 updateRolesLanguage(localStorage.getItem("portfolio-language") || "pt");
 
-const sectionRoutes = {
-  sobre: "sobre",
-  experiencia: "experiencia",
-  competencias: "competencias",
-  contato: "contato"
-};
-
-const portfolioBase = (() => {
-  if (location.hostname.endsWith("github.io")) {
-    const repoSegment = location.pathname.split("/").filter(Boolean)[0];
-    return repoSegment ? `/${repoSegment}` : "";
-  }
-  return "";
-})();
-
-const navigateToSection = (sectionName, updateUrl = true) => {
-  const sectionId = sectionRoutes[sectionName];
-  const section = sectionId ? document.getElementById(sectionId) : null;
-  if (!section) return;
-  if (updateUrl && location.protocol !== "file:") {
-    const nextPath = `${portfolioBase}/${sectionName}`.replace(/\/+/g, "/");
-    history.pushState({ section: sectionName }, "", nextPath);
-  }
-  section.scrollIntoView({ behavior: "smooth" });
-};
-
-document.querySelectorAll('a[href="sobre"], a[href="experiencia"], a[href="competencias"], a[href="contato"]').forEach((link) => {
+document.querySelectorAll("[data-section]").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    navigateToSection(link.getAttribute("href"));
+    const section = document.getElementById(link.dataset.section);
+    section?.scrollIntoView({ behavior: "smooth" });
   });
-});
-
-const routeSection = location.pathname.split("/").filter(Boolean).pop();
-if (Object.prototype.hasOwnProperty.call(sectionRoutes, routeSection)) {
-  requestAnimationFrame(() => navigateToSection(routeSection, false));
-}
-window.addEventListener("popstate", () => {
-  const previousSection = location.pathname.split("/").filter(Boolean).pop();
-  if (Object.prototype.hasOwnProperty.call(sectionRoutes, previousSection)) navigateToSection(previousSection, false);
 });
 
 const timeline = document.querySelector(".timeline");
