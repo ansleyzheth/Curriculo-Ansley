@@ -72,7 +72,7 @@ h2 { font-size: clamp(2.2rem, 4.2vw, 4.3rem); letter-spacing: -.055em; max-width
 .intro-content p:not(.lead) { color: var(--muted); max-width: 580px; }
 .signature { color: var(--green); font: 700 1.25rem "Space Grotesk", sans-serif; margin-top: 38px; }
 .roles-section { border-top: 1px solid var(--line); }
-.roles-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); margin: 70px auto 0; max-width: 1100px; }
+.roles-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); margin: 70px auto 0; max-width: 1100px; }
 .role-card { background: var(--panel); border: 1px solid var(--line); padding: 26px; }
 .role-visual { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding-bottom: 22px; }
 .role-visual img { background: var(--white); border-radius: 50%; height: 52px; object-fit: contain; padding: 8px; width: 52px; }
@@ -90,7 +90,7 @@ h2 { font-size: clamp(2.2rem, 4.2vw, 4.3rem); letter-spacing: -.055em; max-width
 .focus-section .section-label, .focus-section .section-heading p { color: var(--muted); }
 .focus-section h2 { color: var(--ink); }
 .section-heading p { color: var(--muted); margin-top: 20px; max-width: 480px; }
-.focus-grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin: 70px 0 0 250px; max-width: 850px; }
+.focus-grid { display: grid; gap: 18px 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 70px 0 0 250px; max-width: 850px; }
 .focus-card { border-top: 1px solid var(--line); padding: 25px 0 0; }
 .card-number { color: var(--orange); }
 .focus-card h3 { font-size: 1.55rem; margin: 42px 0 17px; }
@@ -149,6 +149,52 @@ h2 { font-size: clamp(2.2rem, 4.2vw, 4.3rem); letter-spacing: -.055em; max-width
 .reveal-delay { animation-delay: .15s; }
 .reveal-delay-2 { animation-delay: .3s; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 800px) { .main-nav { display: none; } .hero { grid-template-columns: 1fr; padding-top: 45px; } .hero-portrait { justify-self: center; margin: 60px auto; max-width: 310px; } .portrait-frame img, .portrait-frame video { height: 370px; } .portrait-frame video { left: 18px; top: 18px; } .hero-meta { bottom: 15px; gap: 18px; left: 5vw; right: auto; } .hero-meta span { font-size: 1.3rem; } .section-grid { gap: 30px; grid-template-columns: 1fr; } section { padding-bottom: 75px; padding-top: 75px; } .focus-grid, .roles-grid, .recommendations-grid, .education-list { grid-template-columns: 1fr; } .focus-section > .section-heading { transform: none; } .focus-grid { margin-left: 0; max-width: none; } .focus-card, .role-card { padding-bottom: 25px; } .focus-card p, .role-card > p { min-height: 0; } .timeline { margin-left: 0; } .timeline-item { gap: 12px; grid-template-columns: 1fr; } .education-list { gap: 32px; } .education-list > div { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; } .contact-section { display: block; } .contact-actions { margin-top: 42px; } .contact-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } .download-row { margin-top: 34px; } }
-@media (max-width: 480px) { .site-header { padding-top: 20px; } .language-button { padding-left: 5px; padding-right: 5px; } h1 { font-size: 3.6rem; } .hero { min-height: 650px; } .hero-meta { gap: 12px; } .hero-meta span { font-size: 1.05rem; } .hero-meta small { font-size: .54rem; } .portrait-note { left: -12px; } .contact-links { gap: 25px; grid-template-columns: 1fr; } .download-row { flex-direction: column; } .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; } }
+@media (max-width: 800px) {
+  .main-nav { display: none; }
+  .site-header { gap: 16px; padding: 20px 20px; }
+  .hero { gap: 45px; grid-template-columns: 1fr; min-height: 0; padding: 45px 20px 75px; }
+  .hero-copy { max-width: 650px; }
+  .hero-kicker { margin-top: 28px; }
+  h1 { font-size: clamp(3.2rem, 15vw, 5.4rem); overflow-wrap: break-word; }
+  .hero-summary { max-width: 620px; }
+  .hero-portrait { justify-self: center; margin: 10px auto 55px; max-width: 310px; }
+  .portrait-frame img, .portrait-frame video { height: 370px; }
+  .portrait-frame video { left: 18px; top: 18px; }
+  .portrait-note { bottom: -42px; left: -12px; }
+  .hero-meta { flex-wrap: wrap; gap: 18px 28px; position: static; }
+  .hero-meta span { font-size: 1.3rem; }
+  .section-grid { gap: 30px; grid-template-columns: 1fr; }
+  section { padding: 75px 20px; }
+  .focus-grid, .roles-grid, .recommendations-grid, .education-list { grid-template-columns: 1fr; }
+  .focus-section > .section-heading { transform: none; }
+  .focus-grid { margin: 50px 0 0; max-width: none; }
+  .roles-grid { margin-top: 50px; }
+  .focus-card, .role-card { padding-bottom: 25px; }
+  .focus-card p, .role-card > p { min-height: 0; }
+  .timeline { margin-left: 0; }
+  .timeline-item { gap: 12px; grid-template-columns: 1fr; }
+  .education-list { gap: 32px; }
+  .education-list > div { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .contact-section { display: block; }
+  .contact-actions { margin-top: 42px; }
+  .contact-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .download-row { margin-top: 34px; }
+}
+@media (max-width: 480px) {
+  .site-header { align-items: flex-start; padding-top: 20px; }
+  .language-switcher { flex-shrink: 0; }
+  .language-button { padding-left: 5px; padding-right: 5px; }
+  h1 { font-size: 3.15rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .button { width: 100%; }
+  .hero-meta { gap: 12px 18px; }
+  .hero-meta span { font-size: 1.05rem; }
+  .hero-meta small { font-size: .54rem; }
+  .hero-portrait { max-width: 270px; }
+  .portrait-frame img, .portrait-frame video { height: 330px; }
+  .portrait-note { max-width: 260px; }
+  .contact-links { gap: 25px; grid-template-columns: 1fr; }
+  .download-row { flex-direction: column; }
+  .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
