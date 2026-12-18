@@ -60,7 +60,18 @@ portraitFrame?.addEventListener("click", () => {
   if (portraitVideo.paused) playPortraitVideo();
   else stopPortraitVideo();
 });
-playPortraitVideo();
+
+if (!supportsHover && portraitFrame && "IntersectionObserver" in window) {
+  const portraitObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) playPortraitVideo();
+      else stopPortraitVideo();
+    });
+  }, { threshold: 0.45 });
+  portraitObserver.observe(portraitFrame);
+} else if (!supportsHover) {
+  playPortraitVideo();
+}
 document.querySelectorAll('a[href*="O2B"]').forEach((link) => { link.setAttribute("href", "assets/documents/Carta de Recomendaco O2B - Ansley.pdf"); });
 document.querySelectorAll('a[href*="linkedin.com"]').forEach((link) => { link.href = "https://www.linkedin.com/in/ansley-donizeti-goncalves/"; });
 
