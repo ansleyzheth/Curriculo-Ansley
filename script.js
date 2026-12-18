@@ -38,6 +38,8 @@ const updateLanguage = (language) => {
     profileLink.href = `assets/documents/${resumes[language]}`;
     profileLink.target = "_blank";
   }
+  const resumeDownload = document.querySelector(".download-row .button-light");
+  if (resumeDownload) resumeDownload.href = `assets/documents/${resumes[language]}`;
   localStorage.setItem("portfolio-language", language);
 };
 document.querySelectorAll(".language-button").forEach((button) => button.addEventListener("click", () => updateLanguage(button.dataset.lang)));
