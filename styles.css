@@ -51,8 +51,8 @@ h1 em { color: var(--green); font-style: normal; }
 .hero-portrait { align-self: center; justify-self: end; max-width: 365px; position: relative; width: 100%; }
 .portrait-frame { background: var(--mint); overflow: hidden; padding: 18px 18px 0; position: relative; transform: rotate(3deg); }
 .portrait-frame img, .portrait-frame video { display: block; filter: saturate(.8); height: 450px; object-fit: cover; width: 100%; }
-.portrait-frame video { left: 18px; opacity: 0; position: absolute; top: 18px; transform: scale(1.1); transform-origin: center; transition: opacity .3s, transform .5s; }
-.portrait-frame.is-playing video { opacity: 1; transform: scale(1.14); }
+.portrait-frame video { left: 18px; opacity: 0; position: absolute; top: 18px; transform: scale(1.18); transform-origin: 55% 18%; transition: opacity .3s, transform .5s; width: calc(100% - 36px); }
+.portrait-frame.is-playing video { opacity: 1; transform: scale(1.22); }
 .portrait-frame.is-playing img { opacity: 0; transition: opacity .25s; }
 .portrait-frame:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; }
 .portrait-note { align-items: start; background: var(--orange); bottom: -30px; color: var(--paper); display: flex; gap: 16px; left: -45px; padding: 18px 22px; position: absolute; transform: rotate(-4deg); }
