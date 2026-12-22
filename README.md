@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=28&duration=2200&pause=1200&color=4CC9F0&center=true&vCenter=true&width=900&lines=Ansley+Donizeti+Gon%C3%A7alves;SRE+%7C+DevOps+%7C+Cloud+Engineer;Infrastructure+with+reliability+and+clarity" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=28&duration=2200&pause=1200&color=4CC9F0&center=true&vCenter=true&width=900&lines=Ansley+Donizeti+Gon%C3%A7alves;Analista+de+Infraestrutura+N2;SRE+%7C+DevOps+%7C+Cloud+Engineer;Infrastructure+with+reliability+and+clarity" alt="Typing SVG" />
 </p>
 
 <p align="center">
@@ -29,10 +29,11 @@
 
 ## Sobre mim
 
-Sou profissional de SRE, DevOps e Cloud com foco em confiabilidade, automação e infraestrutura que sustenta aplicações em produção. Minha jornada começou no suporte e operação de infraestrutura e evoluiu para ambientes mais complexos, com monitoramento, containers, automação e nuvem.
+Sou Analista de Infraestrutura N2 e profissional de SRE, DevOps e Cloud com foco em confiabilidade, automação e infraestrutura que sustenta aplicações em produção. Minha jornada começou no suporte e operação de infraestrutura e evoluiu para ambientes mais complexos, com monitoramento, containers, automação e nuvem.
 
 Meu trabalho está no ponto de encontro entre infraestrutura e entrega. Eu gosto de reduzir ruído operacional, aumentar a observabilidade, automatizar tarefas repetitivas e deixar sistemas mais estáveis, seguros e previsíveis para quem depende deles.
 
+- Infraestrutura N2, redes e sustentação
 - SRE e observabilidade
 - Cloud e infraestrutura Linux
 - CI/CD e automação
@@ -135,5 +136,5 @@ Meu trabalho está no ponto de encontro entre infraestrutura e entrega. Eu gosto
 
 <p align="center">
   <strong>Ansley Donizeti Gonçalves</strong><br>
-  SRE • DevOps • Cloud Engineer
+  Analista de Infraestrutura N2 • SRE • DevOps • Cloud Engineer
 </p>
