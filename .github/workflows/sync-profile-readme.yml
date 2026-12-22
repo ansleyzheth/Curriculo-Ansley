@@ -1,0 +1,39 @@
+name: Sync Profile README
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'README.md'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Curriculo-Ansley
+        uses: actions/checkout@v4
+
+      - name: Checkout ansleyzheth/ansleyzheth
+        uses: actions/checkout@v4
+        with:
+          repository: ansleyzheth/ansleyzheth
+          token: ${{ secrets.PROFILE_SYNC_TOKEN }}
+          path: profile-repo
+
+      - name: Copy README.md
+        run: cp README.md profile-repo/README.md
+
+      - name: Commit and Push
+        working-directory: profile-repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add README.md
+            git commit -m "chore: sync README.md from Curriculo-Ansley"
+            git push
+          else
+            echo "Nenhuma alteração no README.md."
+          fi
